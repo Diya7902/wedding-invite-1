@@ -17,4 +17,10 @@ jobs:
         env:
           DIYA_TOKEN: ${{ secrets.DIYA_TOKEN }}
         run: |
-          git push --force "https://x-access-token:${DIYA_TOKEN}@github.com/diya7902/wedding-invite-1.git" HEAD:main HEAD:gh-pages
+          # Copy the site without this workflow file, so diya's repo gets only the site.
+          git config user.name "wedding-invite sync"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout --detach
+          git rm -r -q --cached .github
+          git commit -q -m "Sync from deepak52/wedding-invite@${GITHUB_SHA::7}"
+          git push --force "https://x-access-token:${DIYA_TOKEN}@github.com/Diya7902/wedding-invite-1.git" HEAD:main HEAD:gh-pages
