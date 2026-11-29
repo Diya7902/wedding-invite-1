@@ -1,0 +1,19 @@
+name: Sync to diya7902/wedding-invite-1
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Push main and gh-pages to diya7902/wedding-invite-1
+        env:
+          DIYA_TOKEN: ${{ secrets.DIYA_TOKEN }}
+        run: |
+          git push --force "https://x-access-token:${DIYA_TOKEN}@github.com/diya7902/wedding-invite-1.git" HEAD:main HEAD:gh-pages
